@@ -1,23 +1,22 @@
 {
-  "name": "Wordly — Daily English",
+  "name": "Wordly — İngilizce Öğren",
   "short_name": "Wordly",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5f7",
   "theme_color": "#f5f5f7",
+  "description": "Her gün kelime, örnek cümle ve İngilizce dil bilgisi öğren.",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }

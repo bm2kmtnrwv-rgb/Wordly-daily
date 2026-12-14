@@ -1,144 +1,115 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Wordly">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>Wordly — Günün Kelimesi</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wordly">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>Wordly 2.0 — İngilizce Öğren</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--ink:#171719;--muted:#777982;--line:#e7e7eb;--accent:#171719}
-@media(prefers-color-scheme:dark){:root{--bg:#101012;--card:#1c1c1f;--ink:#f5f5f7;--muted:#a1a1aa;--line:#303035;--accent:#f5f5f7}}
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--ink:#171719;--muted:#777982;--line:#e7e7eb;--accent:#171719;--soft:#eff5f1;--green:#19845b;--blue:#3976b8}
+@media(prefers-color-scheme:dark){:root{--bg:#101012;--card:#1c1c1f;--ink:#f5f5f7;--muted:#a1a1aa;--line:#303035;--accent:#f5f5f7;--soft:#1b3028;--green:#69d5a5;--blue:#8bbcff}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;min-height:100vh}
-main{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 28px)}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
-.brand{font-size:12px;letter-spacing:3px;font-weight:800}.date{font-size:12px;color:var(--muted)}
-.eyebrow{font-size:12px;letter-spacing:1.6px;color:var(--muted);font-weight:700;margin:0 0 12px}
-h1{font-size:clamp(38px,10vw,54px);letter-spacing:-2px;line-height:1.04;margin:0 0 12px;overflow-wrap:anywhere}
-.translation{font-size:22px;color:var(--muted);font-weight:500}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 24px;box-shadow:0 12px 35px rgba(0,0,0,.035)}
-.rule{height:1px;background:var(--line);margin:24px 0}
-.example-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin-bottom:10px}
-.example{font-size:16px;line-height:1.5;margin:0}
-.actions{display:flex;gap:10px;margin-top:18px}
-button{border:0;border-radius:18px;padding:15px 17px;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
-.primary{background:var(--accent);color:var(--bg);flex:1}.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);min-width:54px}
-.tabs{display:flex;gap:8px;margin:28px 0 14px}
-.tab{background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px}.tab.active{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.panel{display:none}.panel.active{display:block}
-.list{display:grid;gap:8px}.item{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-between;gap:12px}.item b{display:block}.item small{color:var(--muted)}
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:26px}
-.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}
+main{max-width:650px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 100px)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.brand{font-weight:850;letter-spacing:3px;font-size:13px}.date{font-size:12px;color:var(--muted)}
+h1{font-size:clamp(38px,10vw,54px);letter-spacing:-2px;line-height:1.02;margin:9px 0}.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:800;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:25px;padding:23px;box-shadow:0 12px 35px #00000008;margin-bottom:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 10px;white-space:nowrap}
+.translation{font-size:21px;color:var(--muted);font-weight:550;line-height:1.3}.meta{font-size:12px;color:var(--muted);margin-top:9px}
+.rule{height:1px;background:var(--line);margin:19px 0}.label{font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:800;margin:0 0 8px}.example{font-size:16px;line-height:1.55;margin:0}.translated{font-size:14px;line-height:1.5;color:var(--muted);margin:5px 0 0}
+.grammarbox{background:var(--soft);border-radius:17px;padding:15px;margin-top:14px}.grammarbox strong{display:block;margin-bottom:6px}.formula{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+button,input,select{font:inherit}button{border:0;border-radius:15px;padding:13px 15px;font-size:13px;font-weight:650;cursor:pointer}.primary{background:var(--accent);color:var(--bg);flex:1}.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}.green{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+.actions{display:flex;gap:9px;margin:10px 0}.actions button{min-height:46px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 9px calc(env(safe-area-inset-bottom) + 7px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px}
+.nav button{background:transparent;color:var(--muted);padding:10px 12px;font-size:11px;flex:1;max-width:120px}.nav button.active{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.panel{display:none}.panel.active{display:block}.sectionhead{font-size:22px;letter-spacing:-.6px;margin:8px 0 15px}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}input,select{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:13px;min-width:0}input{flex:1}
+.list{display:grid;gap:8px}.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;color:var(--ink)}.item b{display:block;font-size:15px}.item small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.item .right{font-size:10px;color:var(--muted);white-space:nowrap}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:9px}.lesson h3{font-size:16px;margin:0 0 4px}.lesson p{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.smallnote{font-size:11px;color:var(--muted);line-height:1.5}.empty{padding:20px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.tag{display:inline-block;background:var(--soft);color:var(--green);font-size:10px;font-weight:750;padding:5px 8px;border-radius:20px;margin-right:5px}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:23px 20px calc(env(safe-area-inset-bottom) + 24px);width:min(650px,100%);max-height:85vh;overflow:auto}.close{float:right}.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:28px}.nav{bottom:15px;left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 30px));border:1px solid var(--line);border-radius:20px}}
 </style>
 </head>
-<body>
-<main>
-<header><div class="brand">WORDLY</div><div class="date" id="date"></div></header>
+<body><main>
+<header><div class="brand">WORDLY <span style="color:var(--green)">2.0</span></div><div class="date" id="date"></div></header>
 <section id="today" class="panel active">
-  <p class="eyebrow">GÜNÜN KELİMESİ</p>
-  <article class="card">
-    <div class="pill" id="count">DAILY ENGLISH</div>
-    <div style="height:22px"></div>
-    <h1 id="english">Serendipity</h1>
-    <div class="translation" id="turkish">Güzel bir tesadüf</div>
-    <div class="rule"></div>
-    <div class="example-label">ÖRNEK CÜMLE</div>
-    <p class="example" id="example">Finding this café was pure serendipity.</p>
-  </article>
-  <div class="actions">
-    <button class="primary" id="learned">Öğrendim ✓</button>
-    <button class="secondary" id="favorite" aria-label="Favorilere ekle">♡</button>
-  </div>
-  <div class="actions">
-    <button class="secondary" style="width:100%" id="next">Başka kelime göster</button>
-  </div>
+<p class="eyebrow">GÜNÜN KELİMESİ</p>
+<article class="card">
+<div class="row"><span class="pill" id="level">B1 · VERB</span><span class="pill" id="dailyCount">GÜN 1</span></div>
+<h1 id="word">Improve</h1><div class="translation" id="tr">Geliştirmek; iyileştirmek</div><div class="meta" id="ipa"></div>
+<div class="rule"></div>
+<p class="label">ÖRNEK CÜMLE · ENGLISH</p><p class="example" id="example"></p>
+<p class="translated" id="exampleTr"></p>
+<div class="grammarbox"><div class="row"><span class="label" style="margin:0">CÜMLEDEKİ DİL BİLGİSİ</span><span class="tag" id="grammarTag">Present Perfect</span></div>
+<strong id="grammarTitle" style="margin-top:9px"></strong><div class="formula" id="grammarForm"></div>
+<p id="grammarDesc" class="smallnote" style="margin:9px 0 0"></p>
+<button class="secondary" id="grammarDetail" style="margin-top:12px;width:100%">Dil bilgisini ayrıntılı incele →</button></div>
+</article>
+<div class="actions"><button class="primary" id="learnedBtn">Öğrendim ✓</button><button class="secondary" id="favBtn" aria-label="Favori">♡</button><button class="secondary" id="speakBtn" aria-label="Dinle">🔊</button></div>
+<div class="actions"><button class="secondary" style="width:100%" id="showAnother">Başka kelime göster</button></div>
+<p class="smallnote">Günün kelimesi Türkiye yerel saatine göre 00.00'da değişir. “Başka kelime göster” günlük kelimeyi değiştirmez; yalnızca önizleme yapar.</p>
 </section>
-<section id="archive" class="panel">
-  <p class="eyebrow">KELİME ARŞİVİ</p><div class="list" id="archiveList"></div>
+<section id="words" class="panel"><p class="eyebrow">KELİME KÜTÜPHANESİ</p><h2 class="sectionhead">Kelime keşfet</h2>
+<div class="searchrow"><input id="search" placeholder="Kelime veya Türkçe anlam ara…"><select id="levelFilter"><option value="all">Tüm seviyeler</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+<div class="smallnote" id="wordCount" style="margin-bottom:10px"></div><div class="list" id="wordList"></div></section>
+<section id="grammar" class="panel"><p class="eyebrow">GRAMMAR SCHOOL</p><h2 class="sectionhead">İngilizce dil bilgisi</h2><p class="smallnote" style="margin-bottom:15px">Temelden ileri seviyeye konu anlatımları, formüller, örnekler ve sık yapılan hatalar.</p><div class="list" id="grammarList"></div></section>
+<section id="saved" class="panel"><p class="eyebrow">KİŞİSEL ÖĞRENME ALANIN</p><h2 class="sectionhead">İlerlemem</h2><div class="statgrid"><div class="stat"><b id="learnedStat">0</b><span>Öğrenilen</span></div><div class="stat"><b id="favStat">0</b><span>Favori</span></div><div class="stat"><b id="streakStat">0</b><span>Günlük seri</span></div></div>
+<h3 style="font-size:16px;margin:22px 0 10px">Öğrendiklerim</h3><div class="list" id="learnedList"></div><h3 style="font-size:16px;margin:22px 0 10px">Favorilerim</h3><div class="list" id="favoriteList"></div><h3 style="font-size:16px;margin:22px 0 10px">Kelime geçmişim</h3><div class="list" id="historyList"></div>
 </section>
-<section id="saved" class="panel">
-  <p class="eyebrow">FAVORİLER</p><div class="list" id="savedList"></div>
+<section id="settings" class="panel"><p class="eyebrow">WORDLY AYARLARI</p><h2 class="sectionhead">Ayarlar ve veri</h2><article class="card"><strong>Öğrenme seviyesi</strong><p class="smallnote">Günlük kelime seçimini belirlemek için tercih ettiğin seviyeyi seç.</p><select id="dailyLevel" style="width:100%;margin-top:8px"><option value="all">Tüm seviyeler</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><div class="rule"></div><strong>Verilerini yedekle</strong><p class="smallnote">Favorilerini, öğrendiklerini ve geçmişini JSON dosyası olarak dışa aktarabilirsin.</p><button class="secondary" id="exportBtn" style="width:100%;margin-top:8px">Yedeği indir</button><div class="rule"></div><strong>Yedekten geri yükle</strong><input type="file" id="importFile" accept="application/json" style="width:100%;margin-top:9px"><div class="rule"></div><button class="secondary" id="resetBtn" style="width:100%">Öğrenme verilerini sıfırla</button></article>
+<p class="smallnote">Wordly çevrimdışı çalışacak şekilde tasarlanmıştır. Veriler bu cihazın tarayıcı hafızasında saklanır. Safari verilerini silersen yedeğin yoksa veriler kaybolabilir.</p>
 </section>
-<nav class="tabs">
-  <button class="tab active" data-tab="today">Bugün</button>
-  <button class="tab" data-tab="archive">Arşiv</button>
-  <button class="tab" data-tab="saved">Favoriler</button>
-</nav>
-<div class="footer">Her gün küçük bir kelime, daha büyük bir dünya.</div>
 </main>
+<nav class="nav"><button class="active" data-tab="today">Bugün</button><button data-tab="words">Kelimeler</button><button data-tab="grammar">Dil bilgisi</button><button data-tab="saved">İlerlemem</button><button data-tab="settings">Ayarlar</button></nav>
+<div class="modal" id="modal"><div class="sheet"><button class="secondary close" id="closeModal">Kapat</button><div id="modalContent"></div></div></div>
 <script>
-const WORDS = [
-["Serendipity","Güzel bir tesadüf","Finding this café was pure serendipity."],
-["Eventually","Eninde sonunda","You will eventually get better."],
-["Although","-e rağmen","Although it was late, we kept talking."],
-["Improve","Geliştirmek","I want to improve my English."],
-["Curious","Meraklı","She is curious about the world."],
-["Opportunity","Fırsat","This is a great opportunity."],
-["Reliable","Güvenilir","He is a reliable friend."],
-["Achieve","Başarmak, elde etmek","You can achieve your goals."],
-["Borrow","Ödünç almak","Can I borrow your pen?"],
-["Whisper","Fısıldamak","Please whisper in the library."],
-["Gather","Toplamak, bir araya gelmek","We gather here every weekend."],
-["Avoid","Kaçınmak","Try to avoid distractions."],
-["Suggest","Önermek","What do you suggest?"],
-["Require","Gerektirmek","This task requires patience."],
-["Ordinary","Sıradan","It was an ordinary day."],
-["Effort","Çaba, gayret","Your effort will make a difference."],
-["Comfortable","Rahat, konforlu","These shoes are comfortable."],
-["Concern","Endişe; ilgilendirmek","I understand your concern."],
-["Discover","Keşfetmek","We discovered a quiet beach."],
-["Instead","Bunun yerine","Let's walk instead of driving."],
-["Confident","Kendinden emin","Be confident in your abilities."],
-["Perhaps","Belki","Perhaps we can meet tomorrow."],
-["Notice","Fark etmek; duyuru","Did you notice the change?"],
-["Increase","Artırmak, artmak","We need to increase our vocabulary."],
-["Patient","Sabırlı; hasta","Be patient with yourself."],
-["Choose","Seçmek","Choose the word that fits."],
-["Explain","Açıklamak","Can you explain this phrase?"],
-["Habit","Alışkanlık","Reading is a useful habit."],
-["Meaningful","Anlamlı","A meaningful conversation can inspire you."],
-["Achieve","Başarmak, elde etmek","Small steps help you achieve more."]
-];
-const KEY="wordly-v1";
-let state=JSON.parse(localStorage.getItem(KEY)||"{}");
-if(!Array.isArray(state.used)) state.used=[];
-if(!Array.isArray(state.favorites)) state.favorites=[];
-if(!Array.isArray(state.learned)) state.learned=[];
-const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const KEY='wordly-v2-state';
+let WORDS=[], GRAMMAR=[];
+let state=loadState();
+function loadState(){try{return Object.assign({favorites:[],learned:[],history:[],dailyLevel:'all',daily:{},streak:0,lastVisit:''},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {favorites:[],learned:[],history:[],dailyLevel:'all',daily:{},streak:0,lastVisit:''}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function chooseNew(){
- let available=WORDS.map((w,i)=>i).filter(i=>!state.used.includes(i));
- if(!available.length){state.used=[];available=WORDS.map((w,i)=>i)}
- const seed=Number(dayKey().replaceAll("-",""))+state.used.length*7919;
- const index=available[Math.abs(seed)%available.length];
- state.used.push(index);state.current=index;state.day=dayKey();save();render();
-}
-function ensureToday(){if(state.current===undefined||state.day!==dayKey())chooseNew();else render()}
-function render(){
- const w=WORDS[state.current??0];
- document.getElementById("english").textContent=w[0];
- document.getElementById("turkish").textContent=w[1];
- document.getElementById("example").textContent=w[2];
- document.getElementById("count").textContent="KELİME "+(state.used.length)+" / "+WORDS.length;
- document.getElementById("date").textContent=new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
- document.getElementById("favorite").textContent=state.favorites.includes(state.current)?"♥":"♡";
- document.getElementById("learned").textContent=state.learned.includes(state.current)?"Öğrenildi ✓":"Öğrendim ✓";
- renderLists();
-}
-function renderLists(){
- const make=(arr)=>arr.map(i=>`<div class="item"><div><b>${WORDS[i][0]}</b><small>${WORDS[i][1]}</small></div><span class="pill">EN → TR</span></div>`).join("")||'<div class="item"><small>Henüz kelime yok.</small></div>';
- document.getElementById("archiveList").innerHTML=make(state.used.slice().reverse());
- document.getElementById("savedList").innerHTML=make(state.favorites.slice().reverse());
-}
-document.getElementById("next").onclick=()=>chooseNew();
-document.getElementById("favorite").onclick=()=>{const i=state.current;if(state.favorites.includes(i))state.favorites=state.favorites.filter(x=>x!==i);else state.favorites.push(i);save();render()};
-document.getElementById("learned").onclick=()=>{if(!state.learned.includes(state.current))state.learned.push(state.current);save();render()};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
-ensureToday();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
-</script>
-</body></html>
+const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function byId(id){return WORDS.find(w=>w.id===id)}
+function grammarById(id){return GRAMMAR.find(g=>g.id===id)}
+function dailyWord(){let day=todayKey();if(state.daily.day===day&&byId(state.daily.id))return byId(state.daily.id);
+ let pool=WORDS.filter(w=>state.dailyLevel==='all'||w.level===state.dailyLevel);
+ if(!pool.length)pool=WORDS;
+ let used=new Set(state.history.map(x=>x.id));let fresh=pool.filter(w=>!used.has(w.id));
+ if(!fresh.length){fresh=pool;state.history=[]}
+ let n=Number(day.replaceAll('-',''));let chosen=fresh[n%fresh.length];
+ state.daily={day,id:chosen.id};if(!state.history.some(x=>x.id===chosen.id))state.history.push({id:chosen.id,day});
+ save();return chosen}
+let currentWord=null;
+function markVisit(){let t=todayKey();if(state.lastVisit!==t){let y=new Date();y.setDate(y.getDate()-1);let prev=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');state.streak=state.lastVisit===prev?(state.streak||0)+1:1;state.lastVisit=t;save()}}
+function renderWord(w){currentWord=w;document.getElementById('word').textContent=w.word;document.getElementById('tr').textContent=w.tr;document.getElementById('level').textContent=w.level+' · '+w.pos.toUpperCase();document.getElementById('dailyCount').textContent='KELİME '+w.id+' / '+WORDS.length;document.getElementById('ipa').textContent=w.ipa?'/' + w.ipa + '/':'';document.getElementById('example').textContent=w.example;document.getElementById('exampleTr').textContent=w.exampleTr;
+ let g=grammarById(w.grammar)||GRAMMAR[0];document.getElementById('grammarTag').textContent=g.title;document.getElementById('grammarTitle').textContent=g.tr;document.getElementById('grammarForm').textContent=g.form;document.getElementById('grammarDesc').textContent=g.desc+' '+g.tip;
+ document.getElementById('favBtn').textContent=state.favorites.includes(w.id)?'♥':'♡';document.getElementById('learnedBtn').textContent=state.learned.includes(w.id)?'Öğrenildi ✓':'Öğrendim ✓';}
+function openGrammar(id){let g=grammarById(id);if(!g)return;document.getElementById('modalContent').innerHTML=`<p class="eyebrow">GRAMMAR GUIDE</p><h2 style="font-size:27px;margin:8px 0">${esc(g.title)}</h2><div class="tag">${esc(g.tr)}</div><p style="line-height:1.6">${esc(g.desc)}</p><div class="grammarbox"><strong>Kalıp / Formül</strong><div class="formula">${esc(g.form)}</div></div><div class="rule"></div><p class="label">İNGİLİZCE ÖRNEK</p><p class="example">${esc(g.example)}</p><p class="translated">${esc(g.exampleTr)}</p><div class="rule"></div><strong>Olumsuz ve soru biçimi / önemli ayrıntılar</strong><p style="line-height:1.6">${esc(g.details)}</p><div class="grammarbox"><strong>Önemli not</strong><p class="smallnote">${esc(g.tip)}</p></div>`;document.getElementById('modal').classList.add('show')}
+function openWord(id){let w=byId(id);if(!w)return;renderWord(w);document.querySelector('[data-tab="today"]').click();window.scrollTo({top:0,behavior:'smooth'})}
+function itemHTML(w){return `<button class="item" data-word="${w.id}"><span><b>${esc(w.word)}</b><small>${esc(w.tr)}</small></span><span class="right">${w.level} · ${esc(w.pos)}</span></button>`}
+function renderWords(){let q=document.getElementById('search').value.trim().toLocaleLowerCase('tr');let lev=document.getElementById('levelFilter').value;let arr=WORDS.filter(w=>(lev==='all'||w.level===lev)&&(!q||w.word.toLocaleLowerCase().includes(q)||w.tr.toLocaleLowerCase().includes(q)));document.getElementById('wordCount').textContent=arr.length+' kelime gösteriliyor · toplam '+WORDS.length+' kelime';document.getElementById('wordList').innerHTML=arr.slice(0,250).map(itemHTML).join('')||'<div class="empty">Aramana uygun kelime bulunamadı.</div>'}
+function renderGrammar(){document.getElementById('grammarList').innerHTML=GRAMMAR.map(g=>`<button class="item" data-grammar="${g.id}"><span><b>${esc(g.title)}</b><small>${esc(g.tr)}</small></span><span class="right">İncele →</span></button>`).join('')}
+function renderProgress(){let list=(ids)=>ids.slice().reverse().map(id=>byId(id)).filter(Boolean);document.getElementById('learnedStat').textContent=state.learned.length;document.getElementById('favStat').textContent=state.favorites.length;document.getElementById('streakStat').textContent=state.streak||0;
+ for(let [id,arr] of [['learnedList',list(state.learned)],['favoriteList',list(state.favorites)],['historyList',state.history.slice().reverse().map(x=>byId(x.id)).filter(Boolean)]])document.getElementById(id).innerHTML=arr.length?arr.map(itemHTML).join(''):'<div class="empty">Henüz burada kelime yok.</div>'}
+function renderAll(){document.getElementById('date').textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());renderWord(dailyWord());renderWords();renderGrammar();renderProgress();document.getElementById('dailyLevel').value=state.dailyLevel||'all'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='saved')renderProgress()}));
+document.getElementById('learnedBtn').onclick=()=>{if(!state.learned.includes(currentWord.id))state.learned.push(currentWord.id);save();renderAll()};
+document.getElementById('favBtn').onclick=()=>{let id=currentWord.id;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();renderAll()};
+document.getElementById('speakBtn').onclick=()=>{if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(currentWord.word+'. '+currentWord.example);u.lang='en-US';speechSynthesis.speak(u)}else alert('Bu tarayıcı sesli okumayı desteklemiyor.')};
+document.getElementById('showAnother').onclick=()=>{let pool=WORDS.filter(w=>(state.dailyLevel==='all'||w.level===state.dailyLevel)&&w.id!==currentWord.id);let w=pool[(Date.now()>>>4)%pool.length];renderWord(w)};
+document.getElementById('grammarDetail').onclick=()=>openGrammar(currentWord.grammar);
+document.getElementById('search').addEventListener('input',renderWords);document.getElementById('levelFilter').onchange=renderWords;
+document.addEventListener('click',e=>{let w=e.target.closest('[data-word]');if(w)openWord(Number(w.dataset.word));let g=e.target.closest('[data-grammar]');if(g)openGrammar(g.dataset.grammar)});
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+document.getElementById('dailyLevel').onchange=e=>{state.dailyLevel=e.target.value;state.daily={};save();renderAll()};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordly-yedek.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.favorites)||!Array.isArray(d.learned))throw Error();state=Object.assign(state,d);save();renderAll();alert('Yedek geri yüklendi.')}catch(err){alert('Bu dosya geçerli bir Wordly yedeği değil.')}};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Favoriler, öğrenilenler ve geçmiş silinsin mi?')){state={favorites:[],learned:[],history:[],dailyLevel:'all',daily:{},streak:0,lastVisit:state.lastVisit};save();renderAll()}};
+async function init(){try{let [w,g]=await Promise.all([fetch('./words.json').then(r=>r.json()),fetch('./grammar.json').then(r=>r.json())]);WORDS=w;GRAMMAR=g;markVisit();renderAll()}catch(e){document.querySelector('main').innerHTML='<div class="empty">Wordly verileri yüklenemedi. Sayfayı yenile veya internet bağlantını kontrol et.</div>'}}
+init();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
